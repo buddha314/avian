@@ -5,6 +5,12 @@ builds on Bevy main. It is upstream `main` with the Bevy crates (and the
 avian dependency forks) taken from git instead of crates.io, plus the fixes
 needed to compile against Bevy main.
 
+parry takes its vector types from `glamx`, whose releases use an older glam
+than Bevy main. The workspace patches `glamx` with the `bevy-main` branch of
+`https://github.com/jbuehler23/glamx`. A patch applies only at the root of the
+workspace being built, so a consumer adds the same `[patch.crates-io]` entry
+to its own root manifest.
+
 The `debugdump` examples and their `bevy_mod_debugdump` dev-dependency are
 removed, since that crate only has releases for released Bevy.
 
@@ -23,6 +29,6 @@ The commit is chosen by the consumer's `Cargo.lock`, not here.
    so its lockfile picks up the new commit.
 
 The dependency forks (`bevy_heavy`, `bevy_transform_interpolation`,
-`glam_matrix_extras`) carry the same branch and are moved first, in that
-order: `glam_matrix_extras`, then `bevy_heavy` and
+`glam_matrix_extras`, `glamx`) carry the same branch and are moved first, in
+that order: `glam_matrix_extras` and `glamx`, then `bevy_heavy` and
 `bevy_transform_interpolation`, then `avian`.

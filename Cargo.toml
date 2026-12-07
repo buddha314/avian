@@ -10,3 +10,6 @@ std_instead_of_core = "warn"
 
 [profile.dev]
 opt-level = 1 # Use slightly better optimization, so examples work
+
+[patch.crates-io]
+glamx = { git = "https://github.com/jbuehler23/glamx", branch = "bevy-main" }
